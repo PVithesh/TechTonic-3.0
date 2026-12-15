@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Keyboard Event Visualizer | WD-03</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div>
+          <p class="eyebrow">TECHTONIC 3.0 // WD-03</p>
+          <h1>Keyboard Event Visualizer</h1>
+        </div>
+        <div class="header-actions">
+          <span id="status-indicator" class="status-pill" aria-live="polite">IDLE</span>
+          <button id="clear-history" type="button" class="btn-secondary">Clear History</button>
+        </div>
+      </header>
+
+      <section class="stage" aria-label="Active key readout">
+        <div class="keycap-wrapper">
+          <div id="active-keycap" class="keycap" aria-live="polite">
+            <span id="keycap-label" class="keycap-label">PRESS ANY KEY</span>
+            <span id="keycap-sub" class="keycap-sub">Listening on window</span>
+          </div>
+        </div>
+
+        <div class="meta-grid">
+          <article class="meta-card">
+            <span class="meta-title">event.key</span>
+            <code id="meta-key" class="meta-value">—</code>
+            <span id="meta-key-note" class="meta-hint">Logical character or key value</span>
+          </article>
+
+          <article class="meta-card">
+            <span class="meta-title">event.code</span>
+            <code id="meta-code" class="meta-value">—</code>
+            <span id="meta-code-note" class="meta-hint">Physical hardware key location</span>
+          </article>
+
+          <article class="meta-card">
+            <span class="meta-title">event.location</span>
+            <code id="meta-location" class="meta-value">—</code>
+            <span id="meta-location-note" class="meta-hint">Standard / Left / Right / Numpad</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Modifier key states">
+        <div class="panel-header">
+          <h2>Modifier Keys</h2>
+          <span class="panel-hint">Highlighted while held down</span>
+        </div>
+        <div class="modifier-grid">
+          <div id="mod-Shift" class="mod-key" data-modifier="Shift">
+            <span class="mod-led" aria-hidden="true"></span>
+            <span class="mod-name">Shift</span>
+            <span class="mod-state">OFF</span>
+          </div>
+          <div id="mod-Control" class="mod-key" data-modifier="Control">
+            <span class="mod-led" aria-hidden="true"></span>
+            <span class="mod-name">Control</span>
+            <span class="mod-state">OFF</span>
+          </div>
+          <div id="mod-Alt" class="mod-key" data-modifier="Alt">
+            <span class="mod-led" aria-hidden="true"></span>
+            <span class="mod-name">Alt</span>
+            <span class="mod-state">OFF</span>
+          </div>
+          <div id="mod-Meta" class="mod-key" data-modifier="Meta">
+            <span class="mod-led" aria-hidden="true"></span>
+            <span class="mod-name">Meta</span>
+            <span class="mod-state">OFF</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Recent keypress history">
+        <div class="panel-header">
+          <h2>History Strip</h2>
+          <span class="panel-hint">Last 5 keys pressed (newest first)</span>
+        </div>
+        <ol id="history-strip" class="history-strip">
+          <li class="history-empty">No keys recorded yet. Press any key to start.</li>
+        </ol>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
